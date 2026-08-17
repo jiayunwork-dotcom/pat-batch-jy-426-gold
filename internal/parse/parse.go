@@ -50,7 +50,7 @@ func ReadMeasurements(path string) ([]stats.Measurement, error) {
 		}
 		v, err := strconv.ParseFloat(strings.TrimSpace(row[vi]), 64)
 		if err != nil {
-			continue
+			return nil, fmt.Errorf("row %d: invalid value %q: %w", n+2, row[vi], err)
 		}
 		out = append(out, stats.Measurement{
 			Batch:     strings.TrimSpace(row[bi]),
